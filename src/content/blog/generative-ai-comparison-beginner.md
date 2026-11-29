@@ -4,7 +4,7 @@ description: "代表的な対話型生成AIサービス（ChatGPT、Claude、Gem
 pubDate: 2026-11-29
 category: "AI・生成AI"
 tags: ["生成AI", "ChatGPT", "Claude", "Gemini"]
-draft: true
+draft: false
 affiliate: false
 ---
 

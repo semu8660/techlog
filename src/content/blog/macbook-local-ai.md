@@ -4,7 +4,7 @@ description: "MacBook上でローカルAI（大規模言語モデル）を動か
 pubDate: 2026-11-29
 category: "ローカルAI"
 tags: ["ローカルAI", "LM Studio", "Ollama", "MacBook"]
-draft: true
+draft: false
 affiliate: false
 ---
 

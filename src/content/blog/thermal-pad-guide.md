@@ -4,7 +4,7 @@ description: "サーマルパッドが熱を伝える仕組み、熱伝導率や
 pubDate: 2026-11-29
 category: "PC・周辺機器"
 tags: ["サーマルパッド", "冷却", "PCパーツ"]
-draft: true
+draft: false
 affiliate: false
 ---
 

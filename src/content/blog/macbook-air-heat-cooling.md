@@ -4,7 +4,7 @@ description: "ファンレスのMacBook Airが熱くなる仕組みと、性能�
 pubDate: 2026-11-29
 category: "Mac"
 tags: ["MacBook Air", "発熱", "冷却"]
-draft: true
+draft: false
 affiliate: false
 ---
 
