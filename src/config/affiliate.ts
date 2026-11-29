@@ -3,7 +3,7 @@
 export const AFFILIATE = {
   amazon: { associateId: '', // 例: 'yourname-22'
     baseUrl: 'https://www.amazon.co.jp/dp/' },
-  rakuten: { affiliateId: '', // 楽天アフィリエイトID
+  rakuten: { affiliateId: '5a20acf4.8311c74f.5a20acf5.10219d40', // 楽天アフィリエイトID
     baseUrl: 'https://hb.afl.rakuten.co.jp/' },
   a8: { mediaId: '' },
   moshi: { publisherId: '' },
