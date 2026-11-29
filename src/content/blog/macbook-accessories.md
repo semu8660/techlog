@@ -204,6 +204,57 @@ USB PDはUSB-Cで大きな電力を安全に供給する規格で、W数は最�
 - **動画編集・写真**：モニター、高速な外付けSSD、カードリーダー内蔵ハブ。
 - **オンライン会議**：ヘッドセット、Webカメラ、有線LAN対応ハブ。音声に関わる機器から優先します。
 
+### 構成例ごとの予算の目安
+
+上の構成例について、本記事で例に挙げた製品群の価格帯をもとに、合計予算の目安を整理します。価格は変動が大きいため、桁感をつかむための範囲として見てください（記事作成時点の目安です）。
+
+| 構成例 | 主なアイテム | 予算合計の目安 |
+| --- | --- | --- |
+| 在宅ワーク（基本形） | スタンド＋キーボード＋マウス | 1.5万〜2.5万円前後 |
+| 在宅ワーク（モニター込み） | 基本形＋4Kモニター＋ハブ | 11万〜14万円前後 |
+| 外出・カフェ | 小型ハブ＋インナーケース＋小型充電器＋ケーブル | 2万〜3万円前後 |
+| 動画編集・写真 | 4Kモニター＋外付けSSD（1TB）＋ハブ | 11万〜14万円前後 |
+| オンライン会議 | Webカメラ＋ヘッドセット＋有線LAN対応ハブ | 1.5万〜3万円前後 |
+
+基本形は「スタンド・キーボード・マウス」の3点で1.5万円台から組めますが、モニターを加えると一気に10万円を超えます。予算配分を考えるときは、モニターを買うかどうかが最大の分かれ目です。
+
+<div class="svg-figure">
+<svg class="fig" viewBox="0 0 640 300" role="img" aria-label="在宅ワーク構成の配置イメージ図">
+<rect x="30" y="20" width="580" height="260" rx="12" class="fig-obj"></rect>
+<rect x="230" y="38" width="200" height="110" rx="6" class="fig-obj-accent"></rect>
+<rect x="242" y="50" width="176" height="86" class="fig-screen"></rect>
+<text x="330" y="98" text-anchor="middle" class="fig-value">外付けモニター</text>
+<text x="330" y="120" text-anchor="middle" class="fig-label">USB-C 1本で接続</text>
+<rect x="76" y="92" width="104" height="42" rx="6" class="fig-obj"></rect>
+<text x="128" y="118" text-anchor="middle" class="fig-value">USB-Cハブ</text>
+<rect x="470" y="60" width="110" height="40" rx="6" class="fig-obj"></rect>
+<text x="525" y="85" text-anchor="middle" class="fig-value">外付けSSD</text>
+<path d="M180,110 L230,96" class="fig-link"></path>
+<path d="M470,80 L430,80" class="fig-link"></path>
+<path d="M135,180 L130,134" class="fig-link"></path>
+<rect x="60" y="180" width="150" height="84" rx="6" class="fig-obj-accent"></rect>
+<text x="135" y="218" text-anchor="middle" class="fig-value">MacBook Air</text>
+<text x="135" y="240" text-anchor="middle" class="fig-label">スタンド上</text>
+<rect x="255" y="196" width="180" height="54" rx="6" class="fig-obj"></rect>
+<text x="345" y="228" text-anchor="middle" class="fig-value">キーボード</text>
+<rect x="492" y="192" width="56" height="78" rx="24" class="fig-obj"></rect>
+<text x="520" y="236" text-anchor="middle" class="fig-value">マウス</text>
+<text x="345" y="172" text-anchor="middle" class="fig-label">キーボード／マウスはBluetooth（無線）</text>
+</svg>
+<p class="figure-note">図は在宅ワーク構成の配置イメージ（上面図）です。実際の製品サイズや配置とは異なります。</p>
+</div>
+
+<div class="example-box">
+<span class="example-label">具体例</span>
+<p><strong>在宅デスクの配線を数えてみる</strong></p>
+<ul>
+<li>モニター：USB-Cケーブル1本（映像出力と給電を兼ねるモニターの場合）</li>
+<li>ハブ：MacBookまたはモニター側につなぎ、外付けSSDや有線LANをまとめて接続</li>
+<li>キーボード／マウス：Bluetoothで無線接続し、ケーブルを使わない</li>
+</ul>
+<p>この構成だと、机の上で常時つながるケーブルは「モニターへの1本＋充電まわり」が中心になります。帰宅時にケーブル1本を挿すだけでデスク環境がそろうのが、USB-C中心の構成の利点です（製品の仕様により異なります）。</p>
+</div>
+
 ## 優先順位の付け方と予算の考え方
 
 価格帯はハブが数千円程度から、ドックやモニターは数万円規模までと幅があります。配分の目安は、①姿勢に関わるもの、②作業の前提になるもの（ハブ、充電器）、③データを守るもの、④あると快適なものの順です。

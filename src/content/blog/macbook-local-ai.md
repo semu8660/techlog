@@ -57,6 +57,29 @@ affiliate: false
 | 14Bクラス | 約8〜9GB | 約15GB前後 | 16〜32GB |
 | 30Bクラス | 約18〜20GB | 約30GB超 | 32GB以上 |
 
+上の表のうち、Q4のファイルサイズを棒グラフで表すと次のようになります。Macのメモリ容量（16GB／32GB）と並べると、どのモデルが収まりそうかの桁感がつかめます。
+
+<div class="bar-chart" role="img" aria-label="モデル規模ごとのファイルサイズ目安とメモリ容量の比較棒グラフ">
+<div class="bar-row"><span class="bar-name">3B（Q4）</span><span class="bar-track"><span class="bar-fill" style="width:6%"></span></span><span class="bar-val">約2GB</span></div>
+<div class="bar-row"><span class="bar-name">8B（Q4）</span><span class="bar-track"><span class="bar-fill" style="width:16%"></span></span><span class="bar-val">約5GB</span></div>
+<div class="bar-row"><span class="bar-name">14B（Q4）</span><span class="bar-track"><span class="bar-fill" style="width:28%"></span></span><span class="bar-val">約9GB</span></div>
+<div class="bar-row"><span class="bar-name">30B（Q4）</span><span class="bar-track"><span class="bar-fill" style="width:59%"></span></span><span class="bar-val">約19GB</span></div>
+<div class="bar-row"><span class="bar-name">メモリ16GB</span><span class="bar-track"><span class="bar-fill-sub" style="width:50%"></span></span><span class="bar-val">16GB</span></div>
+<div class="bar-row"><span class="bar-name">メモリ32GB</span><span class="bar-track"><span class="bar-fill-sub" style="width:100%"></span></span><span class="bar-val">32GB</span></div>
+</div>
+<p class="figure-note">※ファイルサイズはメモリ使用量のおおよその目安です。実際にはコンテキスト（文脈）の保持分やOS・他アプリの使用分が加わるため、ファイルサイズがメモリ容量以下でも快適とは限りません。</p>
+
+<div class="example-box">
+<span class="example-label">具体例</span>
+<p><strong>メモリ16GBのMacBook Airで使う場合のイメージ</strong></p>
+<ul>
+<li>8Bクラス（Q4、約5GB）：モデルを読み込んだ後も余裕があり、ブラウザや文書作成アプリと併用しやすい</li>
+<li>14Bクラス（Q4、約9GB）：動作は可能でも、ほかの重いアプリと併用するとメモリが圧迫されやすい</li>
+<li>30Bクラス（Q4、約19GB）：ファイル自体がメモリ容量を超えるため、そのままでは読み込めない</li>
+</ul>
+<p>生成速度はチップやモデルで大きく変わりますが、8Bクラス（Q4）では毎秒20〜40トークン程度が目安として紹介されることがあります。日本語では数十文字／秒に相当するイメージで、チャットの返答が流れるように表示される速度感です（あくまで目安です）。</p>
+</div>
+
 ## 方法1：LM Studioを使う
 
 LM Studioは、GUIでモデルを探してダウンロードし、チャット形式で試せる無料アプリです。プログラミング不要のため、初心者に向いています。
@@ -98,6 +121,23 @@ ollama rm モデル名    # 不要なモデルを削除して容量を空ける
 | 操作方法 | GUI中心 | コマンドライン中心 |
 | 始めやすさ | 画面操作だけで始めやすい | ターミナル操作に慣れが必要 |
 | 向いている人 | 試したい初心者 | 開発や自動化にも使いたい人 |
+
+## 実際のやりとりの例（サンプル）
+
+ローカルモデルとの対話は、クラウドのチャットAIとほぼ同じ感覚です。以下は、文章の要約を頼んだ場合のやりとりを「例」として作成したサンプルです。実際のモデルの出力そのものではありませんが、使い方のイメージとして参考にしてください。
+
+<div class="chat-mock">
+<div class="chat-item chat-item-q">
+<div class="chat-who">あなた</div>
+<div class="chat-bubble chat-q"><p>次の文章を、3行以内で要約してください。「市立図書館は来月から、平日の開館時間を現在の午後7時から午後9時までに延長します。これは、仕事帰りの利用者からの要望に応えたもので、試験的に半年間実施されます。あわせて、館内に自習スペースが20席増設される予定です。」</p></div>
+</div>
+<div class="chat-item chat-item-a">
+<div class="chat-who">ローカルモデル（回答例）</div>
+<div class="chat-bubble chat-a"><p>市立図書館は来月から、平日の開館時間を午後9時まで延長します。仕事帰りの利用者の要望に応えた試験的な措置で、期間は半年間です。あわせて、自習スペースが20席増設される予定です。</p></div>
+</div>
+</div>
+
+この例のように、要約や言い換えといった「材料を渡して整えてもらう」作業は、小さめのモデルでもこなしやすい部類です。逆に、材料なしで事実を答えさせる質問は苦手な傾向があるため、用途に合わせて使い分けることが大切です。
 
 ## モデルの入手先とライセンスの注意
 
