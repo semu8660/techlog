@@ -66,3 +66,17 @@ button.submit{background:var(--accent);color:var(--accent-text);border:none;bord
 .grid{display:grid;grid-template-columns:1fr;gap:0}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr;gap:16px}.grid .card{margin:0}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.product-card{display:flex;gap:18px;align-items:flex-start;border:1px solid var(--border);border-radius:12px;padding:18px;margin:22px 0;background:var(--surface)}
+.product-card-media{flex:0 0 150px;line-height:0}
+.product-card-media img{width:150px;height:150px;object-fit:contain;background:#fff;border-radius:8px}
+.product-card-body{flex:1;min-width:0}
+article.prose .product-card p{margin:.35em 0}
+.product-card-label{font-size:.78rem;font-weight:700;color:var(--accent);letter-spacing:.05em}
+.product-card-name{font-weight:700;font-size:1.05rem;line-height:1.5}
+.product-card-desc{font-size:.92rem;color:var(--muted)}
+.product-card-links{margin-top:.7em !important;display:flex;gap:8px;flex-wrap:wrap}
+.product-btn{display:inline-block;border-radius:8px;padding:6px 14px;font-size:.88rem;font-weight:700}
+.product-btn:hover{text-decoration:none;opacity:.88}
+.product-btn-amazon{background:#ff9900;color:#111111}
+.product-btn-rakuten{background:#bf0000;color:#ffffff}
+@media(max-width:639px){.product-card{flex-direction:column}.product-card-media{flex:none}.product-card-media img{width:180px;height:180px}}
