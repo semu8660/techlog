@@ -1,0 +1,10 @@
+---
+// 使い方: <AffiliateLink asin="B0XXXXXXXX" label="商品名（Amazon）" />
+// AmazonアソシエイトIDは src/config/affiliate.ts で一元管理します。
+import { amazonLink, AFFILIATE } from '../config/affiliate';
+interface Props { asin?: string; href?: string; label: string; }
+const { asin, href, label } = Astro.props;
+const url = href ?? (asin ? amazonLink(asin) : '#');
+const hasId = Boolean(AFFILIATE.amazon.associateId);
+---
+<p><a href={url} target="_blank" rel="nofollow sponsored noopener">{label}</a>{hasId ? '' : '（※アフィリエイトID未設定：リンクは通常リンクとして動作します）'}</p>

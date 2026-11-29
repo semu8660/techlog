@@ -1,0 +1,17 @@
+---
+import { SITE } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="site">
+  <div class="wrap">
+    <nav aria-label="フッターナビゲーション">
+      <a href="/about/">プロフィール</a>
+      <a href="/privacy/">プライバシーポリシー</a>
+      <a href="/disclaimer/">免責事項</a>
+      <a href="/affiliate-disclosure/">広告・アフィリエイトについて</a>
+      <a href="/contact/">お問い合わせ</a>
+      <a href="/rss.xml">RSS</a>
+    </nav>
+    <p>© {year} {SITE.shortTitle}. 本サイトには広告・アフィリエイトリンクを含む場合があります。詳細は<a href="/affiliate-disclosure/">広告・アフィリエイトについて</a>をご覧ください。</p>
+  </div>
+</footer>

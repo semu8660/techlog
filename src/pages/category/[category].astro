@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getAllPosts, categoriesOf, type Post } from '../../utils/posts';
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return categoriesOf(posts).map((category) => ({
+    params: { category },
+    props: { category, posts: posts.filter((p: Post) => p.data.category === category) },
+  }));
+}
+interface Props { category: string; posts: Post[] }
+const { category, posts } = Astro.props;
+---
+<BaseLayout title={`カテゴリ：${category}`} description={`カテゴリ「${category}」の記事一覧です。`}>
+  <nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ <a href="/blog/">記事一覧</a> ＞ {category}</nav>
+  <h1>カテゴリ：{category}</h1>
+  <p class="meta">{posts.length} 件の記事</p>
+  {posts.map((p) => <PostCard post={p} />)}
+</BaseLayout>

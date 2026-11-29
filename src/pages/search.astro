@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllPosts } from '../utils/posts';
+const posts = await getAllPosts();
+const index = posts.map((p) => ({
+  title: p.data.title, description: p.data.description, category: p.data.category,
+  tags: p.data.tags, url: `/blog/${p.slug}/`, draft: p.data.draft,
+}));
+---
+<BaseLayout title="記事検索" description="タイトル・概要・タグ・カテゴリから記事を検索できます。">
+  <nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ 検索</nav>
+  <h1>記事検索</h1>
+  <p><label class="sr-only" for="q">キーワード</label>
+  <input type="search" id="q" placeholder="キーワードを入力（例：MacBook、ローカルAI）" autocomplete="off" /></p>
+  <p class="meta" id="count"></p>
+  <div id="results"></div>
+  <script is:inline define:vars={{ index }}>
+    var q = document.getElementById('q'), results = document.getElementById('results'), count = document.getElementById('count');
+    function render(list){
+      count.textContent = list.length + ' 件';
+      results.innerHTML = list.map(function(p){
+        return '<article class="card"><p class="meta">' + p.category + (p.draft ? ' <span class="badge-draft">下書き</span>' : '') +
+          '</p><h3><a href="' + p.url + '" style="color:inherit">' + p.title + '</a></h3><p>' + p.description + '</p><p>' +
+          p.tags.map(function(t){ return '<span class="chip">#' + t + '</span>'; }).join('') + '</p></article>';
+      }).join('') || '<p>該当する記事がありません。</p>';
+    }
+    render(index);
+    q.addEventListener('input', function(){
+      var kw = q.value.trim().toLowerCase();
+      if (!kw) return render(index);
+      render(index.filter(function(p){
+        return (p.title + ' ' + p.description + ' ' + p.category + ' ' + p.tags.join(' ')).toLowerCase().includes(kw);
+      }));
+    });
+  </script>
+</BaseLayout>

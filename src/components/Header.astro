@@ -1,0 +1,32 @@
+---
+import { SITE } from '../config/site';
+import { getAllPosts, categoriesOf, catUrl } from '../utils/posts';
+const cats = categoriesOf(await getAllPosts()).slice(0, 5);
+---
+<header class="site">
+  <div class="header-in">
+    <a class="logo" href="/">{SITE.shortTitle}</a>
+    <nav class="main" aria-label="メインナビゲーション">
+      <a href="/blog/">記事一覧</a>
+      {cats.map((c) => <a href={catUrl(c)}>{c}</a>)}
+      <a href="/search/">検索</a>
+      <a href="/about/">プロフィール</a>
+      <a href="/contact/">お問い合わせ</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="ダークモード切替">🌙 / ☀️</button>
+  </div>
+</header>
+<script is:inline>
+  (function(){
+    var saved = localStorage.getItem('theme');
+    if (saved) document.documentElement.dataset.theme = saved;
+    var btn = document.getElementById('theme-toggle');
+    if (btn) btn.addEventListener('click', function(){
+      var cur = document.documentElement.dataset.theme;
+      if (!cur) cur = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var next = cur === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    });
+  })();
+</script>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE } from '../config/site';
+import { getAllPosts, categoriesOf, catUrl } from '../utils/posts';
+const posts = await getAllPosts();
+const latest = posts.slice(0, 6);
+const cats = categoriesOf(posts);
+---
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <section class="hero">
+    <h1>{SITE.title}</h1>
+    <p>{SITE.description}<br />初心者から中級者向けに、検証したこと・調べたことを出典とあわせて分かりやすくまとめます。</p>
+    <p>
+      {cats.map((c) => <a class="chip" href={catUrl(c)}>{c}</a>)}
+      <a class="chip" href="/search/">🔍 記事検索</a>
+    </p>
+  </section>
+  <h2>新着記事</h2>
+  {latest.length === 0 && <p>記事はまだありません。</p>}
+  <div class="grid">{latest.map((p) => <PostCard post={p} />)}</div>
+  <p style="margin-top:20px"><a href="/blog/">すべての記事を見る →</a></p>
+</BaseLayout>

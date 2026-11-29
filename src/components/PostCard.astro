@@ -1,0 +1,17 @@
+---
+import { catUrl, tagUrl, fmtDate, type Post } from '../utils/posts';
+interface Props { post: Post }
+const { post } = Astro.props;
+const d = post.data;
+---
+<article class="card">
+  <p class="meta">
+    <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
+    {' '}· <a href={catUrl(d.category)}>{d.category}</a>
+    {d.draft && <span class="badge-draft">下書き</span>}
+    {d.affiliate && <span class="meta">【PRを含む】</span>}
+  </p>
+  <h3><a href={`/blog/${post.slug}/`} style="color:inherit">{d.title}</a></h3>
+  <p>{d.description}</p>
+  <p>{d.tags.map((t) => <a class="chip" href={tagUrl(t)}>#{t}</a>)}</p>
+</article>

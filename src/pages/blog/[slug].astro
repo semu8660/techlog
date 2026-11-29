@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PRNotice from '../../components/PRNotice.astro';
+import { getAllPosts, catUrl, tagUrl, fmtDate, type Post } from '../../utils/posts';
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+interface Props { post: Post }
+const { post } = Astro.props;
+const { Content, headings } = await post.render();
+const d = post.data;
+const all = await getAllPosts();
+const related = all.filter((p) => p.slug !== post.slug)
+  .sort((a, b) => (b.data.category === d.category ? 1 : 0) - (a.data.category === d.category ? 1 : 0)
+    || b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const pageUrl = new URL(`/blog/${post.slug}/`, Astro.site).toString();
+const shareText = encodeURIComponent(d.title);
+const shareUrl = encodeURIComponent(pageUrl);
+---
+<BaseLayout title={d.title} description={d.description} ogType="article" publishedDate={d.pubDate} modifiedDate={d.updatedDate}>
+  <nav class="breadcrumb" aria-label="パンくず">
+    <a href="/">ホーム</a> ＞ <a href="/blog/">記事一覧</a> ＞ <a href={catUrl(d.category)}>{d.category}</a> ＞ {d.title}
+  </nav>
+  <article class="prose">
+    <h1>{d.title}</h1>
+    <p class="meta">
+      公開：<time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
+      {d.updatedDate && <> ／ 更新：<time datetime={d.updatedDate.toISOString()}>{fmtDate(d.updatedDate)}</time></>}
+      {' '}· カテゴリ：<a href={catUrl(d.category)}>{d.category}</a>
+      {d.draft && <span class="badge-draft">下書き（公開前）</span>}
+    </p>
+    <p>{d.tags.map((t) => <a class="chip" href={tagUrl(t)}>#{t}</a>)}</p>
+    {d.affiliate && <PRNotice />}
+    {toc.length > 0 && (
+      <nav class="toc" aria-label="目次">
+        <strong>目次</strong>
+        <ul>
+          {toc.map((h) => (
+            <li style={h.depth === 3 ? 'margin-left:1.2em' : ''}><a href={`#${h.slug}`}>{h.text}</a></li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <Content />
+  </article>
+
+  <div class="share" aria-label="この記事を共有">
+    <span class="meta">共有：</span>
+    <a href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener">X</a>
+    <a href={`https://b.hatena.ne.jp/entry/panel/?url=${shareUrl}`} target="_blank" rel="noopener">はてなブックマーク</a>
+    <a href={`https://social-plugins.line.me/lineit/share?url=${shareUrl}`} target="_blank" rel="noopener">LINE</a>
+    <button type="button" id="share-btn">その他（Web Share）</button>
+  </div>
+  <script is:inline define:vars={{ title: d.title, url: pageUrl }}>
+    var b = document.getElementById('share-btn');
+    if (b) b.addEventListener('click', function(){
+      if (navigator.share) navigator.share({ title: title, url: url }).catch(function(){});
+      else if (navigator.clipboard) { navigator.clipboard.writeText(url); b.textContent = 'URLをコピーしました'; }
+    });
+  </script>
+
+  {related.length > 0 && (
+    <section>
+      <h2>関連記事</h2>
+      <ul>
+        {related.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.data.title}</a> <span class="meta">（{p.data.category}）</span></li>)}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

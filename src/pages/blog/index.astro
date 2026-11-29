@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getAllPosts, categoriesOf, tagsOf, catUrl, tagUrl } from '../../utils/posts';
+const posts = await getAllPosts();
+---
+<BaseLayout title="記事一覧" description="TechLogの全記事一覧。Mac・PC、ガジェット、AI・ローカルAIの記事を掲載しています。">
+  <nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ 記事一覧</nav>
+  <h1>記事一覧</h1>
+  <p class="meta">カテゴリ：
+    {categoriesOf(posts).map((c) => <a class="chip" href={catUrl(c)}>{c}</a>)}
+  </p>
+  <p class="meta">タグ：
+    {tagsOf(posts).map((t) => <a class="chip" href={tagUrl(t)}>#{t}</a>)}
+  </p>
+  {posts.map((p) => <PostCard post={p} />)}
+</BaseLayout>
