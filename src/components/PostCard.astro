@@ -5,6 +5,11 @@ const { post } = Astro.props;
 const d = post.data;
 ---
 <article class="card">
+  {d.heroImage && (
+    <a href={`/blog/${post.slug}/`} class="card-hero" aria-hidden="true" tabindex="-1">
+      <img src={d.heroImage} alt="" loading="lazy" width="2048" height="1152" />
+    </a>
+  )}
   <p class="meta">
     <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time>
     {' '}· <a href={catUrl(d.category)}>{d.category}</a>

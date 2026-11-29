@@ -10,8 +10,9 @@ interface Props {
   publishedDate?: Date;
   modifiedDate?: Date;
   noindex?: boolean;
+  wide?: boolean;
 }
-const { title, description = SITE.description, ogType = 'website', publishedDate, modifiedDate, noindex = false } = Astro.props;
+const { title, description = SITE.description, ogType = 'website', publishedDate, modifiedDate, noindex = false, wide = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const fullTitle = title === SITE.title ? title : `${title} | ${SITE.shortTitle}`;
 const jsonLd = ogType === 'article' ? {
@@ -66,7 +67,7 @@ const jsonLd = ogType === 'article' ? {
 </head>
 <body>
   <Header />
-  <main class="wrap"><slot /></main>
+  <main class={wide ? 'wrap wrap-wide' : 'wrap'}><slot /></main>
   <Footer />
 </body>
 </html>

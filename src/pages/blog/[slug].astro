@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PRNotice from '../../components/PRNotice.astro';
+import { AFFILIATE } from '../../config/affiliate';
 import { getAllPosts, catUrl, tagUrl, fmtDate, type Post } from '../../utils/posts';
 export async function getStaticPaths() {
   const posts = await getAllPosts();
@@ -14,15 +15,21 @@ const all = await getAllPosts();
 const related = all.filter((p) => p.slug !== post.slug)
   .sort((a, b) => (b.data.category === d.category ? 1 : 0) - (a.data.category === d.category ? 1 : 0)
     || b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
+const recommend = all.filter((p) => p.slug !== post.slug).slice(0, 4);
+const rakutenTarget = `https://search.rakuten.co.jp/search/mall/${encodeURIComponent('MacBook 周辺機器')}/`;
+const rakutenAdUrl = `${AFFILIATE.rakuten.baseUrl}hgc/${AFFILIATE.rakuten.affiliateId}/?pc=${encodeURIComponent(rakutenTarget)}`;
+const amazonAdUrl = `https://www.amazon.co.jp/s?k=${encodeURIComponent('MacBook 周辺機器')}&tag=${AFFILIATE.amazon.associateId}`;
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const pageUrl = new URL(`/blog/${post.slug}/`, Astro.site).toString();
 const shareText = encodeURIComponent(d.title);
 const shareUrl = encodeURIComponent(pageUrl);
 ---
-<BaseLayout title={d.title} description={d.description} ogType="article" publishedDate={d.pubDate} modifiedDate={d.updatedDate}>
+<BaseLayout title={d.title} description={d.description} ogType="article" publishedDate={d.pubDate} modifiedDate={d.updatedDate} wide>
   <nav class="breadcrumb" aria-label="パンくず">
     <a href="/">ホーム</a> ＞ <a href="/blog/">記事一覧</a> ＞ <a href={catUrl(d.category)}>{d.category}</a> ＞ {d.title}
   </nav>
+  <div class="article-layout">
+  <div class="article-main">
   <article class="prose">
     <h1>{d.title}</h1>
     <p class="meta">
@@ -32,6 +39,7 @@ const shareUrl = encodeURIComponent(pageUrl);
       {d.draft && <span class="badge-draft">下書き（公開前）</span>}
     </p>
     <p>{d.tags.map((t) => <a class="chip" href={tagUrl(t)}>#{t}</a>)}</p>
+    {d.heroImage && <img class="hero-image" src={d.heroImage} alt={d.title} width="2048" height="1152" />}
     {d.affiliate && <PRNotice />}
     {toc.length > 0 && (
       <nav class="toc" aria-label="目次">
@@ -69,4 +77,31 @@ const shareUrl = encodeURIComponent(pageUrl);
       </ul>
     </section>
   )}
+  </div>
+
+  <aside class="sidebar" aria-label="サイドバー">
+    <div class="sidebar-inner">
+      <section class="ad-box">
+        <span class="ad-label">広告</span>
+        <h2>楽天市場で探す</h2>
+        <p>USB-Cハブ、スタンド、ケースなど、MacBookの周辺機器を楽天市場でチェックできます。</p>
+        <a class="ad-btn ad-btn-rakuten" href={rakutenAdUrl} target="_blank" rel="nofollow sponsored noopener">楽天市場で MacBook 周辺機器を探す</a>
+      </section>
+      <section class="ad-box">
+        <span class="ad-label">広告</span>
+        <h2>Amazonで探す</h2>
+        <p>MacBookの周辺機器をAmazon.co.jpで探せます。価格や在庫はリンク先でご確認ください。</p>
+        <a class="ad-btn ad-btn-amazon" href={amazonAdUrl} target="_blank" rel="nofollow sponsored noopener">Amazonで MacBook 周辺機器を探す</a>
+      </section>
+      {recommend.length > 0 && (
+        <section class="side-rec">
+          <h2>おすすめ記事</h2>
+          <ul>
+            {recommend.map((p) => <li><a href={`/blog/${p.slug}/`}>{p.data.title}</a></li>)}
+          </ul>
+        </section>
+      )}
+    </div>
+  </aside>
+  </div>
 </BaseLayout>
