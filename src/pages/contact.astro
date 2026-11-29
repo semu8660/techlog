@@ -4,21 +4,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="お問い合わせ" description="TechLogへのお問い合わせページ。">
   <nav class="breadcrumb" aria-label="パンくず"><a href="/">ホーム</a> ＞ お問い合わせ</nav>
   <h1>お問い合わせ</h1>
-  <p>記事の内容に関するご指摘、ご質問、取材・広告掲載のご相談などは、以下のいずれかの方法でご連絡ください。</p>
+  <p>記事の内容に関するご指摘、ご質問、取材・広告掲載のご相談などを受け付けています。</p>
   <h2>連絡方法</h2>
+  <p>現在、専用のお問い合わせフォームやメールアドレスは設けていません。ご連絡は、運営者が公開している以下のアカウントからお願いします。</p>
   <ul>
-    <li>メール：contact@example.com（※仮のアドレスです。公開前に実際のアドレスまたはGoogleフォーム等に差し替えてください）</li>
+    <li>note：<a href="https://note.com/semu8660" rel="noopener" target="_blank">note.com/semu8660</a>（記事へのコメントでも構いません）</li>
+    <li>GitHub：<a href="https://github.com/semu8660" rel="noopener" target="_blank">github.com/semu8660</a></li>
   </ul>
-  <h2>フォーム（雛形）</h2>
-  <p class="meta">このフォームは静的サイトの雛形です。送信機能を使う場合は、GoogleフォームやFormspree等の無料フォームサービスのURLを form の action に設定してください（README参照）。</p>
-  <form action="#" method="post" onsubmit="alert('このフォームは雛形です。READMEの手順でフォームサービスと連携してください。'); return false;">
-    <label for="name">お名前</label>
-    <input type="text" id="name" name="name" required />
-    <label for="email">メールアドレス</label>
-    <input type="email" id="email" name="email" required />
-    <label for="message">お問い合わせ内容</label>
-    <textarea id="message" name="message" rows="6" required></textarea>
-    <p><button class="submit" type="submit">送信する</button></p>
-  </form>
-  <p class="meta">いただいた個人情報の取り扱いについては<a href="/privacy/">プライバシーポリシー</a>をご覧ください。通常、数日以内に返信しますが、内容によっては返信できない場合があります。</p>
+  <p class="meta">内容によっては返信できない場合があります。個人情報の取り扱いについては<a href="/privacy/">プライバシーポリシー</a>をご覧ください。</p>
 </BaseLayout>
