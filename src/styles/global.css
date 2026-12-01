@@ -145,3 +145,10 @@ article.prose .figure-note{font-size:.82rem;color:var(--muted);margin:10px 0 0}
 .fig-obj-accent{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
 .fig-screen{fill:var(--code-bg);stroke:var(--border);stroke-width:1}
 .fig-link{stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;fill:none}
+.fig-note{fill:var(--muted);font-size:12.5px}
+.fig-room{fill:none;stroke:var(--border);stroke-width:1.2}
+.fig-router{fill:var(--accent)}
+.fig-wave{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:.55}
+.fig-wave-faint{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.5}
+.fig-wall{stroke:var(--muted);stroke-width:3}
+.fig-device{fill:var(--muted)}

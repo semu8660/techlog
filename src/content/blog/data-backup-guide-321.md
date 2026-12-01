@@ -120,15 +120,15 @@ Androidは、Googleアカウントに紐づいたバックアップ機能があ�
 
 <div class="svg-figure">
 <svg class="fig" viewBox="0 0 660 280" role="img" aria-label="3-2-1ルールのイメージ図。元のデータを中心に外付けドライブとクラウドへコピーが分かれる様子を示す">
-<rect x="250" y="30" width="160" height="70" class="fig-box"></rect>
-<text x="330" y="72" class="fig-label-center">元のデータ</text>
-<line x1="300" y1="100" x2="180" y2="170" class="fig-line"></line>
-<line x1="360" y1="100" x2="480" y2="170" class="fig-line"></line>
-<rect x="90" y="170" width="180" height="70" class="fig-box"></rect>
-<text x="180" y="212" class="fig-label-center">外付けHDD・SSD</text>
-<rect x="390" y="170" width="180" height="70" class="fig-box"></rect>
-<text x="480" y="212" class="fig-label-center">クラウド（自宅外）</text>
-<text x="330" y="268" class="fig-note">3つのコピー、2種類の媒体、1つは別の場所へ</text>
+<rect x="250" y="30" width="160" height="70" rx="8" class="fig-obj-accent"></rect>
+<text x="330" y="72" text-anchor="middle" class="fig-value">元のデータ</text>
+<line x1="300" y1="100" x2="180" y2="170" class="fig-link"></line>
+<line x1="360" y1="100" x2="480" y2="170" class="fig-link"></line>
+<rect x="90" y="170" width="180" height="70" rx="8" class="fig-obj"></rect>
+<text x="180" y="212" text-anchor="middle" class="fig-value">外付けHDD・SSD</text>
+<rect x="390" y="170" width="180" height="70" rx="8" class="fig-obj"></rect>
+<text x="480" y="212" text-anchor="middle" class="fig-value">クラウド（自宅外）</text>
+<text x="330" y="268" text-anchor="middle" class="fig-note">3つのコピー、2種類の媒体、1つは別の場所へ</text>
 </svg>
 </div>
 
