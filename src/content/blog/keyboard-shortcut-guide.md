@@ -2,8 +2,9 @@
 title: "マウスを置くともっと速くなる：キーボードショートカット入門"
 description: "マウスに持ち替える時間を減らして作業を速くする、キーボードショートカット入門。まず覚えるべき基本の組み合わせと、Mac・Windowsの違いを解説します。"
 pubDate: 2026-12-06
+category: "PC・周辺機器"
 tags: ["Mac", "Windows", "キーボード", "作業効率"]
-author: "Muse"
+heroImage: "/images/eyecatch-keyboard-shortcut-guide.jpg"
 draft: false
 affiliate: false
 ---
