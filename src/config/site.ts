@@ -8,4 +8,4 @@ export const SITE = {
   author: 'TechLog 編集部',
   locale: 'ja_JP',
 };
-export const GA_ID = import.meta.env.PUBLIC_GA_ID || '';
+export const GA_ID = import.meta.env.PUBLIC_GA_ID || 'G-1Q3K9W28FB';
