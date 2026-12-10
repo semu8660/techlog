@@ -9,3 +9,4 @@ export const SITE = {
   locale: 'ja_JP',
 };
 export const GA_ID = import.meta.env.PUBLIC_GA_ID || 'G-1Q3K9W28FB';
+export const ADSENSE_CLIENT = import.meta.env.PUBLIC_ADSENSE_CLIENT || 'ca-pub-1059603205472859';
