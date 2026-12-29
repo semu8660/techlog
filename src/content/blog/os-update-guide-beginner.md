@@ -2,7 +2,7 @@
 title: "スマホ・パソコンのアップデート入門：OSアップデートを後回しにしない理由と、安全に進める手順"
 description: "「後でやろう」とつい後回しにしがちなOSアップデート。セキュリティや不具合修正の役割、実行前のバックアップ・空き容量・充電の確認、失敗したときの対処、自動アップデートの設定までを初心者向けに解説します。"
 pubDate: 2026-12-28
-category: "Mac/PCの使い方とトラブル対策"
+category: "PC・スマホの使い方"
 tags: ["OSアップデート", "セキュリティ", "スマホ", "パソコン", "初心者向け"]
 heroImage: "/images/eyecatch-os-update-guide-beginner.jpg"
 affiliate: false
